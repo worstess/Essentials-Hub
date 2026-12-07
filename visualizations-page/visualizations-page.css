@@ -284,6 +284,7 @@ img[src=""] {
     }
 
     .charts-table td {
+        width: 100%;
         min-width: 0;
         max-width: 100%;
     }
@@ -367,7 +368,6 @@ img[src=""] {
         margin-top: 12px;
     }
  
-    /* charts: one column, each title directly above its chart */
     .main-2 {
         padding: 10px 16px 30px;
     }
@@ -376,6 +376,7 @@ img[src=""] {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         justify-items: center;
+        border-spacing: 0;
     }
  
     .charts-table tbody,
@@ -384,12 +385,13 @@ img[src=""] {
     }
  
     .charts-table td {
+        width: 100%;
         min-width: 0;
         max-width: 100%;
+        padding-left: 0;
+        padding-right: 0;
     }
- 
-    /* the HTML lists two titles in one row and two charts in the next,
-       so this becomes: title, chart, title, chart... */
+
     .charts-table tr:nth-child(1) td:nth-child(1) { order: 1; }
     .charts-table tr:nth-child(2) td:nth-child(1) { order: 2; }
     .charts-table tr:nth-child(1) td:nth-child(2) { order: 3; }
@@ -402,13 +404,16 @@ img[src=""] {
     .charts-table tr:nth-child(6) td:nth-child(1) { order: 10; }
     .charts-table tr:nth-child(5) td:nth-child(2) { order: 11; }
     .charts-table tr:nth-child(6) td:nth-child(2) { order: 12; }
+    .charts-table tr:nth-child(7) td:nth-child(1) { order: 13; }  
+    .charts-table tr:nth-child(8) td:nth-child(1) { order: 14; }  
+    .charts-table tr:nth-child(7) td:nth-child(2) { order: 15; }  
+    .charts-table tr:nth-child(8) td:nth-child(2) { order: 16; }  
  
     .chart-title {
         font-size: 18px;
         padding-top: 30px;
     }
  
-    /* smaller charts: fit the screen width and override height="384" */
     .chart-img img {
         width: 100%;
         max-width: 384px;
@@ -417,7 +422,8 @@ img[src=""] {
 }
 
 .live-dashboard-chart {
-    width: 500px;
+    width: 100%;
+    max-width: 500px;
     min-height: 300px;
     background-color: rgba(192, 192, 192, 0.25);
     border-radius: 20px;
@@ -466,4 +472,21 @@ img[src=""] {
 
     padding: 25px;
     margin: 0 auto;
+}
+
+.dashboard-total-number { font-size: clamp(48px, 8vw, 80px); }
+.dashboard-service-list { font-size: clamp(15px, 2.2vw, 21px); }
+.dashboard-total        { font-size: clamp(16px, 2.3vw, 22px); }
+
+@media (max-width: 480px) {
+    .live-chart-container {
+        padding: 12px;
+        max-width: none;
+    }
+
+    .live-dashboard-chart {
+        padding: 20px;
+        min-height: 220px;
+        max-width: none;
+    }
 }
